@@ -1,0 +1,46 @@
+package com.example.demo.service;
+
+package service;
+
+import entityClass.Borrow;
+import Repo.BorrowRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class BorrowService {
+
+    @Autowired
+    private BorrowRepo borrowRepo;
+
+    // Get all borrows
+    public List<Borrow> getAllBorrows() {
+        return borrowRepo.findAll();
+    }
+
+    // Get borrow by ID
+    public Optional<Borrow> getBorrowById(Integer id) {
+        return borrowRepo.findById(id);
+    }
+
+    // Borrow a book
+    public Borrow borrowBook(Borrow borrow) {
+        borrow.setBorrowDate(LocalDateTime.now());
+        return borrowRepo.save(borrow);
+    }
+
+    // Return a book
+    public Borrow returnBook(Integer id) {
+        Optional<Borrow> optionalBorrow = borrowRepo.findById(id);
+        if (optionalBorrow.isPresent()) {
+            Borrow borrow = optionalBorrow.get();
+            borrow.setReturnDate(LocalDateTime.now());
+            return borrowRepo.save(borrow);
+        }
+        return null;
+    }
+}

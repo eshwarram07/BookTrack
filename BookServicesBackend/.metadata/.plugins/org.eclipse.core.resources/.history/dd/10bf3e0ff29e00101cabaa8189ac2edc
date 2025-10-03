@@ -1,0 +1,46 @@
+package com.example.demo.service;
+
+import com.example.demo.entity.Borrow;
+import com.example.demo.repo.BorrowRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class BorrowService {
+
+    @Autowired
+    private BorrowRepository borrowRepository;
+
+    // ✅ Create
+    public Borrow addBorrow(Borrow borrow) {
+        return borrowRepository.save(borrow);
+    }
+
+    // ✅ Read all
+    public List<Borrow> getAllBorrows() {
+        return borrowRepository.findAll();
+    }
+
+    // ✅ Read by ID
+    public Borrow getBorrowById(Long id) {
+        return borrowRepository.findById(id).orElse(null);
+    }
+
+    // ✅ Update borrow
+    public Borrow updateBorrow(Long id, Borrow borrowDetails) {
+        Borrow existingBorrow = borrowRepository.findById(id).orElse(null);
+        if (existingBorrow != null) {
+            existingBorrow.setBookId(borrowDetails.getBookId());
+            existingBorrow.setUserName(borrowDetails.getUserName());
+            return borrowRepository.save(existingBorrow);
+        }
+        return null; // or throw exception if preferred
+    }
+
+    // ✅ Delete borrow
+    public void deleteBorrow(Long id) {
+        borrowRepository.deleteById(id);
+    }
+}

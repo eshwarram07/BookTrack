@@ -1,0 +1,31 @@
+package Controller;
+
+import entityClass.UserEntity;
+import Repo.UserRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @Autowired
+    private UserRepo repository;
+
+    @GetMapping
+    public List<UserEntity> getAllUsers() {
+        return repository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public UserEntity getUser(@PathVariable Integer id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    @PostMapping
+    public UserEntity addUser(@RequestBody UserEntity user) {
+        return repository.save(user);
+    }
+}

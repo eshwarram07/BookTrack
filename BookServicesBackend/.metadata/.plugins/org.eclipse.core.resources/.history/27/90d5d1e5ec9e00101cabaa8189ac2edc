@@ -1,0 +1,32 @@
+# ===== Gateway server config =====
+server.port=8080
+spring.application.name=api-gateway
+
+# ===== Eureka config =====
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# ===== Global CORS config (Gateway will respond to preflight) =====
+# Allow the frontend origin and OPTIONS preflight
+spring.cloud.gateway.globalcors.corsConfigurations.[/**].allowedOrigins=http://localhost:3000
+spring.cloud.gateway.globalcors.corsConfigurations.[/**].allowedMethods=GET,POST,PUT,DELETE,OPTIONS
+spring.cloud.gateway.globalcors.corsConfigurations.[/**].allowedHeaders=*
+spring.cloud.gateway.globalcors.corsConfigurations.[/**].allowCredentials=true
+
+# ===== Gateway routes =====
+# Route for BookService
+spring.cloud.gateway.routes[0].id=book-service
+spring.cloud.gateway.routes[0].uri=lb://book-service
+spring.cloud.gateway.routes[0].predicates[0]=Path=/books/**
+
+# Route for BorrowService
+spring.cloud.gateway.routes[1].id=borrowservice
+spring.cloud.gateway.routes[1].uri=lb://borrow-service
+spring.cloud.gateway.routes[1].predicates[0]=Path=/borrows/**
+
+# ===== Debug Logging =====
+logging.level.org.springframework.cloud.gateway=DEBUG
+logging.level.org.springframework.web.cors=DEBUG
+logging.level.reactor.netty.http.client=DEBUG
+logging.level.org.springframework.cloud.netflix.eureka=DEBUG

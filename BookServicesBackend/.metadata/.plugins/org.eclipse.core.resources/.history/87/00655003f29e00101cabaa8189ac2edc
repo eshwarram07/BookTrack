@@ -1,0 +1,28 @@
+package com.example.demo.service;
+
+import com.example.demo.entity.Borrow;
+import com.example.demo.repo.BorrowRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class BorrowService {
+
+	@Autowired
+	private BorrowRepository borrowRepository;
+
+	public Borrow addBorrow(Borrow borrow) {
+		return borrowRepository.save(borrow);
+	}
+
+	public List<Borrow> getAllBorrows() {
+		return borrowRepository.findAll();
+	}
+
+	public Borrow getBorrowById(Long id) {
+		return borrowRepository.findById(id).orElse(null);
+	}
+}

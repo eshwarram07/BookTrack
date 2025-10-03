@@ -1,0 +1,38 @@
+package com.example.demo.controller;
+
+
+
+
+
+
+package com.example.demo.controller;
+
+import com.example.demo.entity.Borrow;
+import com.example.demo.service.BorrowService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/borrows")
+public class BorrowController {
+
+    @Autowired
+    private BorrowService borrowService;
+
+    @PostMapping
+    public Borrow addBorrow(@RequestBody Borrow borrow) {
+        return borrowService.addBorrow(borrow);
+    }
+
+    @GetMapping
+    public List<Borrow> getAllBorrows() {
+        return borrowService.getAllBorrows();
+    }
+
+    @GetMapping("/{id}")
+    public Borrow getBorrow(@PathVariable Long id) {
+        return borrowService.getBorrowById(id);
+    }
+}

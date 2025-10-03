@@ -1,0 +1,10 @@
+package Repo;
+
+
+
+import org.springframework.stereotype.Repository;
+
+import entityClass.UserEntity;
+
+@Repository
+public interface UserRepo extends JpaRepository<UserEntity, Integer> {}
